@@ -4,31 +4,37 @@
 #         self.val = val
 #         self.next = next
 class Solution:
-    def reorderList(self, head: Optional[ListNode]) -> None:
+    def reorderList(self, head: ListNode | None) -> None:
         """
         Do not return anything, modify head in-place instead.
         """
-        if not head or not head.next:
-            return
-        slow,fast = head,head
-        while fast and fast.next:
+        slow = head
+        fast = head
+
+        while fast.next and fast.next.next:
             slow = slow.next
             fast = fast.next.next
-        prev = None
-        cur = slow.next
+        second = slow.next
         slow.next = None
-        while cur:
-            nxt = cur.next
-            cur.next = prev
-            prev = cur
-            cur = nxt
+
+        prev = None
+        curr = second
+        while curr:
+            next_node = curr.next
+            curr.next = prev
+            prev = curr
+            curr = next_node
         first = head
-        second  = prev
+        second = prev
+
         while second:
             temp1 = first.next
             temp2 = second.next
+
             first.next = second
             second.next = temp1
+
             first = temp1
-            second = temp2            
+            second = temp2
+                    
         
